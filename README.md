@@ -1,5 +1,32 @@
 # Şafak Kaçmaz
 
+<details>
+<summary><strong>Türkçe oku</strong></summary>
+
+Python ile backend sistemleri ve yapay zekâ uygulamaları geliştiren bir bilgisayar mühendisiyim. Projelerimde canlı verilerle çalışıyor, dil modelleri, ses sentezi ve bilgisayarlı görü teknikleri kullanıyorum.
+
+## Seçtiğim projeler
+
+### [AI-ATC](https://github.com/SafakTunqa/AI-ATC) · Uçuş takibi ve telsiz simülasyonu
+
+Django ve WebSocket kullanarak canlı bir uçuş haritası geliştirdim. Telsiz konuşmalarını simüle etmek için bir Celery görevi, Redis’te tutulan uçuş verilerinden [yakındaki uçakları seçiyor](https://github.com/SafakTunqa/AI-ATC/blob/main/core/tasks.py#L156-L186). OpenAI’ın dil modeli bu bilgilere göre bir yanıt yazıyor, uygulama da [yanıtı seslendiriyor](https://github.com/SafakTunqa/AI-ATC/blob/main/core/services/ai_engine.py#L97-L151).
+
+### [WorkspaceMonitor](https://github.com/SafakTunqa/WorkspaceMonitor) · Python ve MQTT ile masa başında etkinlik takibi
+
+Klavyede yazmaya devam eden biri kameranın görüş alanından çıkabilir. Bu yüzden [yüz algılama sonucunu Windows’un ölçtüğü hareketsizlik süresiyle birlikte değerlendiriyorum](https://github.com/SafakTunqa/WorkspaceMonitor/blob/main/collector.py#L325-L351). Sistem, belirlenen süre boyunca hem yüz algılamaz hem de klavye veya fare hareketi görmezse masanın boş olduğunu MQTT üzerinden bildiriyor.
+
+### [VisionBoard](https://github.com/SafakTunqa/VisionBoard) · Tarayıcıda görüntü eşleştirme
+
+Canlı kamera veya ekran görüntüsünde referans görselleri arayan bir Django uygulaması geliştirdim. Kareleri karşılaştırırken arayüzün akıcı kalması için [OpenCV.js’i bir Web Worker içinde çalıştırıyorum](https://github.com/SafakTunqa/VisionBoard/blob/main/static/js/scanner.worker.js#L395-L408).
+
+## Şu sıralar
+
+Çok oyunculu oyunlar da geliştiriyorum. Bir oyun testi başarısız olduğunda, bir dil modeli hata kayıtlarını ve son kod değişikliklerini inceleyerek beni doğru dosyaya yönlendirebilir mi? Şu sıralar bu soruya odaklanıyorum.
+
+---
+
+</details>
+
 I'm a computer engineer working on Python backends and applied AI. My projects combine live data with language models, speech synthesis, and computer vision.
 
 ## Selected projects
