@@ -3,9 +3,13 @@
 <details>
 <summary><strong>Türkçe oku</strong></summary>
 
-Python ile backend sistemleri ve yapay zekâ uygulamaları geliştiren bir bilgisayar mühendisiyim. Projelerimde canlı verilerle çalışıyor, dil modelleri, ses sentezi ve bilgisayarlı görü teknikleri kullanıyorum.
+Python ile backend sistemleri ve yapay zekâ uygulamaları geliştiren bir bilgisayar mühendisiyim. Projelerimde canlı verilerle çalışıyor, dil modelleri, ses sentezi ve bilgisayarlı görü teknikleri kullanıyorum. Google Play'de yayına hazırladığım, iki oyunculu ve gerçek zamanlı bir açık artırma oyunu olan BiFazla'yı da ben geliştiriyorum.
 
 ## Seçtiğim projeler
+
+### [Playtest AI](https://github.com/SafakTunqa/playtest-ai) · Gerçek zamanlı bir mobil oyunda kanıta dayalı hata tespiti
+
+Mobil ağdaki oyuncular açık artırmanın ortasında bağlantıyı kaybedip geri dönebiliyor. Dönen oyuncu "eski fiyatı gördüm" dediğinde bunu değerlendirmek zor, çünkü fiyat o arada gerçekten yükselmiş olabilir. Playtest AI, Google Cloud'da BiFazla'nın oyun sunucusunun yanında çalışan bir FastAPI ve PostgreSQL servisi. Aynı durum sürümü için [sunucunun gönderdiği teklifi uygulamanın ekrana çizdiği teklifle karşılaştırıyor](https://github.com/SafakTunqa/playtest-ai/blob/3d0b6c137c2b84ec61131d4720d991aa79bc9884/playtest/reconnect.py#L52-L65). Beş bulgu türü, model maliyeti olmadan sade Python kurallarından çıkıyor. Dil modeli incelemesi isteğe bağlı ve bir yanıt ancak [alıntısı ve gösterdiği kanıtlar doğrulanırsa](https://github.com/SafakTunqa/playtest-ai/blob/3d0b6c137c2b84ec61131d4720d991aa79bc9884/playtest/review.py#L131-L136) panelde görünüyor. 30 örneklik ölçümde en güçlü model her seferinde doğru ilk kontrolü seçti. Ancak 10 yanıtı hiç kanıt göstermediği için yalnız 20'si kullanılabilir oldu.
 
 ### [AI-ATC](https://github.com/SafakTunqa/AI-ATC) · Uçuş takibi ve telsiz simülasyonu
 
@@ -21,15 +25,19 @@ Canlı kamera veya ekran görüntüsünde referans görselleri arayan bir Django
 
 ## Şu sıralar
 
-Çok oyunculu oyunlar da geliştiriyorum. Bir oyun testi başarısız olduğunda, bir dil modeli hata kayıtlarını ve son kod değişikliklerini inceleyerek beni doğru dosyaya yönlendirebilir mi? Şu sıralar bu soruya odaklanıyorum.
+Playtest AI için sırada iki adım var. İlki, gerçek iki telefonda oynanan bir açık artırmayla fiyat kontrolünü canlı ortamda doğrulamak. İkincisi, model incelemesini geliştirme sırasında hiç görülmemiş, bağımsız olarak etiketlenmiş örneklerle ölçmek. Bunun yanında yakın bir soru üzerinde çalışmaya devam ediyorum: Bir oyun testi başarısız olduğunda, bir dil modeli hata kayıtlarını ve son kod değişikliklerini inceleyerek beni doğru dosyaya yönlendirebilir mi?
 
 ---
 
 </details>
 
-I'm a computer engineer working on Python backends and applied AI. My projects combine live data with language models, speech synthesis, and computer vision.
+I'm a computer engineer working on Python backends and applied AI. My projects combine live data with language models, speech synthesis, and computer vision. I also build BiFazla, a real-time two-player auction game that I'm preparing for release on Google Play.
 
 ## Selected projects
+
+### [Playtest AI](https://github.com/SafakTunqa/playtest-ai) · Evidence-first QA for a real-time mobile game
+
+Players on mobile networks drop out in the middle of an auction and come back. When they say "I saw the old price", that is hard to judge, because the price may really have risen while they were away. Playtest AI is a FastAPI and PostgreSQL service that runs on Google Cloud next to the BiFazla game server. For the same state revision, it [compares the bid the server sent with the bid the app drew](https://github.com/SafakTunqa/playtest-ai/blob/3d0b6c137c2b84ec61131d4720d991aa79bc9884/playtest/reconnect.py#L52-L65). Its five finding types come from plain Python rules at zero model cost. An LLM review is optional, and an answer is shown only if [its quote and cited evidence check out](https://github.com/SafakTunqa/playtest-ai/blob/3d0b6c137c2b84ec61131d4720d991aa79bc9884/playtest/review.py#L131-L136). In a 30-case evaluation the strongest model chose the right first check every time, but 10 of its answers cited no evidence, so only 20 were usable.
 
 ### [AI-ATC](https://github.com/SafakTunqa/AI-ATC) · Flight tracking and radio simulation
 
@@ -45,4 +53,4 @@ I built a Django app that searches a live camera or screen feed for reference im
 
 ## Currently exploring
 
-I also build multiplayer games. When a test fails, can a language model use the logs and recent code changes to point me to the right file? That's the question I'm exploring next.
+Two steps come next for Playtest AI. The first is confirming the price check in production with one auction played on two real phones. The second is measuring the model review on an independent labelled set that was never seen during development. Alongside that, I keep exploring a related question: when a game test fails, can a language model use the logs and recent code changes to point me to the right file?
