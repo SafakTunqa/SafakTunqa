@@ -25,7 +25,7 @@ Canlı kamera veya ekran görüntüsünde referans görselleri arayan bir Django
 
 ## Şu sıralar
 
-Playtest AI için sırada iki adım var. İlki, gerçek iki telefonda oynanan bir açık artırmayla fiyat kontrolünü canlı ortamda doğrulamak. İkincisi, model incelemesini geliştirme sırasında hiç görülmemiş, bağımsız olarak etiketlenmiş örneklerle ölçmek. Bunun yanında yakın bir soru üzerinde çalışmaya devam ediyorum: Bir oyun testi başarısız olduğunda, bir dil modeli hata kayıtlarını ve son kod değişikliklerini inceleyerek beni doğru dosyaya yönlendirebilir mi?
+Playtest AI şu an BiFazla'ya bağlı çalışıyor. Onu farklı oyunlara da doğrudan bağlanabilen bir sisteme dönüştürmek için çalışıyorum. Amacım, bağlandığı oyunda olup biteni kolayca okuyabilmek ve sorunları kanıtlarıyla görebilmek.
 
 ---
 
@@ -53,4 +53,4 @@ I built a Django app that searches a live camera or screen feed for reference im
 
 ## Currently exploring
 
-Two steps come next for Playtest AI. The first is confirming the price check in production with one auction played on two real phones. The second is measuring the model review on an independent labelled set that was never seen during development. Alongside that, I keep exploring a related question: when a game test fails, can a language model use the logs and recent code changes to point me to the right file?
+Playtest AI currently runs with BiFazla. I'm working on turning it into a system that can plug directly into other games. The goal is to make it easy to read what is happening in a game and to see problems together with the evidence behind them.
